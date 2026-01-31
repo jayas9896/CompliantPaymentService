@@ -24,6 +24,7 @@ class ApiKeyCreated(ApiKeyResponse):
 class SellerBase(BaseModel):
     business_name: str
     email: EmailStr
+    webhook_url: Optional[str] = None
 
 class SellerCreate(SellerBase):
     pass

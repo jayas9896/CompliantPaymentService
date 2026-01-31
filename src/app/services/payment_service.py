@@ -65,4 +65,12 @@ async def create_payment(
     await db.commit()
     await db.refresh(db_payment)
     
+    # 4. Trigger Webhook (Fire and Forget)
+    # Note: In a real app, use FastAPI BackgroundTasks or a task queue like Celery/Arq
+    # For now, we will await it just to prove flow, or spin it off with asyncio.create_task 
+    # to avoid blocking response.
+    from src.app.services import webhook_service
+    import asyncio
+    asyncio.create_task(webhook_service.notify_payment_completion(db, str(db_payment.id), str(seller_id)))
+    
     return db_payment

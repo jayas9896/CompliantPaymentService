@@ -1,3 +1,4 @@
+from fastapi import APIRouter
 from src.app.api.endpoints import sellers, payments
 
 api_router = APIRouter()

@@ -10,6 +10,7 @@ class Seller(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     business_name = Column(String, index=True)
     email = Column(String, unique=True, index=True, nullable=False)
+    webhook_url = Column(String, nullable=True) # Callback URL for events
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     

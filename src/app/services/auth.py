@@ -6,7 +6,8 @@ from src.app.core import security
 async def create_seller(db: AsyncSession, seller_in: schemas.SellerCreate) -> models.Seller:
     db_seller = models.Seller(
         business_name=seller_in.business_name,
-        email=seller_in.email
+        email=seller_in.email,
+        webhook_url=seller_in.webhook_url
     )
     db.add(db_seller)
     await db.commit()
