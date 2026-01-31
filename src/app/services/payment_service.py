@@ -25,6 +25,14 @@ async def create_payment(
     await db.commit()
     await db.refresh(db_payment)
     
+    await audit_service.log_event(
+        db, 
+        action="PAYMENT_INITIATED", 
+        actor_id=seller_id, 
+        resource_id=str(db_payment.id),
+        metadata={"amount": amount, "currency": currency, "method": payment_method}
+    )
+    
     # 2. Call Gateway
     gateway = get_gateway(payment_method)
     
@@ -40,7 +48,19 @@ async def create_payment(
     
     if not result.success:
          # Log error details if allowed
-         pass
+         await audit_service.log_event(
+            db, 
+            action="PAYMENT_FAILED", 
+            resource_id=str(db_payment.id),
+            metadata={"error": result.error_message}
+         )
+    else:
+         await audit_service.log_event(
+            db, 
+            action="PAYMENT_SUCCESS", 
+            resource_id=str(db_payment.id),
+            metadata={"provider_id": result.transaction_id}
+         )
 
     await db.commit()
     await db.refresh(db_payment)
