@@ -8,7 +8,9 @@ def create_application() -> FastAPI:
         docs_url=f"{settings.API_V1_STR}/docs",
     )
 
-    # Include routers will go here
+    # Include routers
+    from src.app.api.api import api_router
+    application.include_router(api_router, prefix=settings.API_V1_STR)
     
     @application.get("/health")
     async def health_check():
