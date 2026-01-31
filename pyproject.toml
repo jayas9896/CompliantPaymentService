@@ -1,0 +1,43 @@
+[project]
+name = "compliant-payment-service"
+version = "0.1.0"
+description = "A unified payment service with strict compliance and security."
+authors = [
+    { name = "Jayas", email = "jayas@example.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.23.0",
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.11.0",
+    "asyncpg>=0.28.0",
+    "pydantic-settings>=2.0.0",
+    "stripe>=6.0.0",
+    "httpx>=0.24.0",
+    "python-multipart>=0.0.6",
+    "passlib[bcrypt]>=1.7.4",
+    "pyjwt>=2.8.0",
+    "cryptography>=41.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.0.280",
+    "black>=23.7.0",
+    "mypy>=1.5.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
