@@ -13,4 +13,8 @@ class PaymentState(str, Enum):
 class PaymentMethodType(str, Enum):
     STRIPE = "STRIPE"
     UPI = "UPI"
+    ALIPAY = "ALIPAY"
+    SEPA = "SEPA"
+    PIX = "PIX"
+    MPESA = "MPESA"
     MOCK = "MOCK" # For testing

@@ -25,6 +25,8 @@ class SellerBase(BaseModel):
     business_name: str
     email: EmailStr
     webhook_url: Optional[str] = None
+    country: str = "US"
+    settlement_currency: str = "USD"
 
 class SellerCreate(SellerBase):
     pass

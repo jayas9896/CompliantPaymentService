@@ -7,7 +7,9 @@ async def create_seller(db: AsyncSession, seller_in: schemas.SellerCreate) -> mo
     db_seller = models.Seller(
         business_name=seller_in.business_name,
         email=seller_in.email,
-        webhook_url=seller_in.webhook_url
+        webhook_url=seller_in.webhook_url,
+        country=seller_in.country,
+        settlement_currency=seller_in.settlement_currency
     )
     db.add(db_seller)
     await db.commit()
